@@ -1,125 +1,139 @@
-# 0487 - Algoritmia, diagramas de flujo y pseudocódigo
+# 0487 – Algoritmia, diagramas de flujo y pseudocódigo
 
-## Actividad 1.1 - Pseudocódigo
+> Repositorio de actividades de la asignatura **0487 – Algoritmia, diagramas de flujo y pseudocódigo**, correspondiente al ciclo formativo de DAM.
 
-### Ejercicio 1.1. Número natural
-Implementa el pseudocódigo de un algoritmo que informe al usuario de si el valor que ha introducido por teclado es un número natural o no.
+---
 
-ALGORITHM ValorUserNatural 
-CONSTANTS: 
-  MSG_Enter_A_Number   <- “Enter a natural number: “ 
-  MSG_The_Number_Is_Natural <- “The number it’s natural” 
-   MSG_The_Number_No_Natural <- “The number is not natural” 
-VARIABLES: 
-   userNumber: INTEGER 
-BEGIN 
-   WRITE MSG_Enter_A_Number  
-   READ userNumber 
-   IF userNumber >= 0 THEN 
-      WRITE MSG_The_Number_Is_Natural 
-   ELSE  
-      WRITE MSG_The_Number_No_Natural  
-   ENDIF 
-END 
+## 📚 Actividad 1.1 – Pseudocódigo
 
-### Ejercicio 1.2. Intervalo (5, 50)
-Implementa el pseudocódigo de un algoritmo que informe al usuario de si el valor que ha introducido por teclado está dentro del intervalo (5, 50).
+### 📝 Ejercicio 1.1 – Número natural
 
-ALGORITHM ValorInterval 
-CONSTANTS: 
-  MSG_Enter_A_Number_Interval <- “Enter a number on the interval (5 to 50): “ 
-  MSG_Number_On_Interval <- “The number is on the interval” 
-  MSG_Number_Not_On_Interval <- “The number is not on the interval” 
- 
-VARIABLES: 
-  userNumber: INTEGER 
-BEGIN 
-  WRITE MSG_Enter_A_Number_Interval  
-  READ userNumber 
-   IF userNumber > 5 AND userNumber < 50 THEN 
-      WRITE MSG_Number_On_Interval  
-   ELSE 
-      WRITE MSG_Number_Not_On_Interval  
-   ENDIF 
+**Objetivo:** Implementar un algoritmo que informe al usuario de si el número introducido por teclado es un número natural o no.
+
+```text
+ALGORITHM ValorUserNatural
+CONSTANTS:
+   MSG_Enter_A_Number <- "Enter a natural number: "
+   MSG_The_Number_Is_Natural <- "The number is natural"
+   MSG_The_Number_No_Natural <- "The number is not natural"
+VARIABLES:
+   userNumber: INTEGER
+BEGIN
+   WRITE MSG_Enter_A_Number
+   READ userNumber
+   IF userNumber >= 0 THEN
+      WRITE MSG_The_Number_Is_Natural
+   ELSE
+      WRITE MSG_The_Number_No_Natural
+   ENDIF
 END
+```
 
-### Ejercicio 1.3. Intervalo (2, 30) con tres intentos
-Implementa el pseudocódigo de un programa que solicite por teclado un número entero que esté dentro del intervalo (2, 30).
+### 📝 Ejercicio 1.2 – Intervalo (5, 50)
 
-El usuario dispondrá de **3 intentos** para introducir un número del intervalo. En caso contrario, el programa indicará que ha perdido y finalizará.
+**Objetivo:** Comprobar si el número introducido por el usuario pertenece al intervalo abierto (5, 50).
 
-ALGORITHM ValorInterval3Trys 
-CONSTANTS: 
-   MSG_Enter_A_Number <- “Enter a number entern on the interval (2, 30):  “ 
-   MSG_Number_On_Interval <- “The number is on the interval” 
-  MSG_Number_Not_On_Interval <- “The number is not on the interval” 
-  MSG_You_Lose <- “You Lose” 
-VARIABLES: 
-  userNumber: INTEGER 
-  i: INTEGER 
-BEGIN 
-  i <- 0 
-  WHILE i < 3 DO 
-      WRITE MSG_Enter_A_Number  
-      READ userNumber 
-   IF userNumber > 2 AND userNumber < 30 THEN 
-      RITE MSG_Number_On_Interval  
-      i <- 4 
-   ELSE  
-      WRITE MSG_Number_Not_On_Interval  
-      i <- i + 1  
-   ENDIF 
-   ENDWHILE 
-   IF i == 3 THEN  
-      WRITE YouLose 
-   ENDIF 
+```text
+ALGORITHM ValorInterval
+CONSTANTS:
+   MSG_Enter_A_Number_Interval <- "Enter a number on the interval (5 to 50): "
+   MSG_Number_On_Interval <- "The number is on the interval"
+   MSG_Number_Not_On_Interval <- "The number is not on the interval"
+VARIABLES:
+   userNumber: INTEGER
+BEGIN
+   WRITE MSG_Enter_A_Number_Interval
+   READ userNumber
+   IF userNumber > 5 AND userNumber < 50 THEN
+      WRITE MSG_Number_On_Interval
+   ELSE
+      WRITE MSG_Number_Not_On_Interval
+   ENDIF
 END
+```
 
-### Ejercicio 1.4. Contar cifras
+### 📝 Ejercicio 1.3 – Intervalo (2, 30) con tres intentos
 
-Implementa el pseudocódigo de un algoritmo que, dado un número natural introducido por teclado, devuelva cuántas cifras tiene ese número.
+**Objetivo:** Solicitar un número entero perteneciente al intervalo abierto (2, 30), permitiendo al usuario un máximo de tres intentos.
 
-ALGORITH NumberNatural 
-CONSTANTS:  
-   MSG_Enter_A_Number <- “Enter a number natural: “ 
-   MSG_Number_Figures <- “The number of figures is: “; 
-VARIABLES: 
-   userNumber: INTEGER 
-   counter: INTEGER 
-BEGIN 
-   counter <- 0 
-   WRITE MSG_Enter_A_Number  
-   READ userNumber 
-   IF userNumber == 0 THEN 
-      counter <- 1 
-   ENDIF 
-   WHILE userNumber > 0 DO 
-      userNumber <- userNumber  DIV 10 
-      counter <- counter + 1 
-   ENDWHILE 
-   WRITE  MSG_Number_Figures , counter
+Si no consigue introducir un número válido, el programa mostrará un mensaje indicando que ha perdido.
+
+```text
+ALGORITHM ValorInterval3Trys
+CONSTANTS:
+   MSG_Enter_A_Number <- "Enter a number on the interval (2, 30): "
+   MSG_Number_On_Interval <- "The number is on the interval"
+   MSG_Number_Not_On_Interval <- "The number is not on the interval"
+   MSG_You_Lose <- "You Lose"
+VARIABLES:
+   userNumber: INTEGER
+   i: INTEGER
+BEGIN
+   i <- 0
+   WHILE i < 3 DO
+      WRITE MSG_Enter_A_Number
+      READ userNumber
+      IF userNumber > 2 AND userNumber < 30 THEN
+         WRITE MSG_Number_On_Interval
+         i <- 4
+      ELSE
+         WRITE MSG_Number_Not_On_Interval
+         i <- i + 1
+      ENDIF
+   ENDWHILE
+   IF i == 3 THEN
+      WRITE MSG_You_Lose
+   ENDIF
 END
+```
 
-### Ejercicio 1.5. Nombre de usuario y contraseña
+### 📝 Ejercicio 1.4 – Contar cifras
 
-Implementa el pseudocódigo de un programa que reciba un nombre de usuario y una contraseña.
+**Objetivo:** Calcular cuántas cifras tiene un número natural introducido por teclado.
 
-El programa debe mostrar «Acceso concedido» si el usuario y la contraseña son correctos, o «Acceso denegado» en caso contrario.
+```text
+ALGORITHM NumberNatural
+CONSTANTS:
+   MSG_Enter_A_Number <- "Enter a natural number: "
+   MSG_Number_Figures <- "The number of figures is: "
+VARIABLES:
+   userNumber: INTEGER
+   counter: INTEGER
+BEGIN
+   counter <- 0
+   WRITE MSG_Enter_A_Number
+   READ userNumber
+   IF userNumber == 0 THEN
+      counter <- 1
+   ENDIF
+   WHILE userNumber > 0 DO
+      userNumber <- userNumber DIV 10
+      counter <- counter + 1
+   ENDWHILE
+   WRITE MSG_Number_Figures, counter
+END
+```
 
-El usuario debe ser `root` y la contraseña `toor`.
+### 📝 Ejercicio 1.5 – Nombre de usuario y contraseña
 
-- Si el usuario y/o la contraseña son incorrectos, debe volver a solicitar el nombre de usuario y la contraseña.
-- El usuario dispone de **3 intentos** antes de que el sistema muestre el mensaje: «Este incidente será comunicado». Después, el programa finalizará.
+**Objetivo:** Implementar un sistema de autenticación que solicite un nombre de usuario y una contraseña.
 
+Las credenciales correctas son:
+- Usuario: `root`
+- Contraseña: `toor`
+
+El usuario dispone de tres intentos. Si las credenciales son incorrectas, se denegará el acceso. Al agotar los intentos, se mostrará un mensaje de advertencia.
+
+```text
 ALGORITHM UserName&Password
 CONSTANTS:
-   MSG_Enter_User_Name <- “Enter the user name: “
-   MSG_Enter_Password <- “Enter the password: “
-   MSG_Access_Granted <- “Access Granted”
-   MSG_Access_Denied <- “Access Denied”
-   MSG_Incident_Reported <- “This incident will be reported”
-   user <- “root”
-   password <- “toor”
+   MSG_Enter_User_Name <- "Enter the user name: "
+   MSG_Enter_Password <- "Enter the password: "
+   MSG_Access_Granted <- "Access Granted"
+   MSG_Access_Denied <- "Access Denied"
+   MSG_Incident_Reported <- "This incident will be reported"
+   user <- "root"
+   password <- "toor"
 VARIABLES:
    i: INTEGER
    userName: STRING
@@ -143,22 +157,25 @@ BEGIN
       WRITE MSG_Incident_Reported
    ENDIF
 END
+```
 
-### Ejercicio 1.6. Cuota de un club de pádel
+### 📝 Ejercicio 1.6 – Cuota de un club de pádel
 
-Implementa el pseudocódigo de un programa que calcule la cuota que se debe pagar en un club de pádel.
+**Objetivo:** Calcular la cuota final de un club de pádel aplicando un descuento según la edad del usuario.
 
-De acuerdo con las condiciones, intenta averiguar qué datos hay que solicitar. Reflexiona sobre si el uso de constantes puede ser beneficioso para el mantenimiento del programa.
+| Edad | Descuento |
+|---|---:|
+| Mayores de 65 años | 40 % |
+| Menores de 21 años | 25 % |
+| Resto de edades | 10 % |
 
-- La cuota es de **800 €**.
-- Las personas mayores de 65 años tendrán un **40 % de descuento**.
-- Las personas menores de 21 años tendrán un **25 % de descuento**.
-- El resto de personas tendrán un **10 % de descuento**.
+La cuota inicial es de **800 €**.
 
+```text
 ALGORITHM ClubPadelFee
 CONSTANTS:
-   MSG_User_Age <- “Enter your age: “
-   MSG_Final_Fee <- “The final fee is: “
+   MSG_User_Age <- "Enter your age: "
+   MSG_Final_Fee <- "The final fee is: "
    Fee <- 800
    DiscountOver65 <- 0.40
    DiscountUnder21 <- 0.25
@@ -178,25 +195,22 @@ BEGIN
       discount <- DiscountOthers
    ENDIF
    total <- Fee - (Fee * discount)
-   WRITE MSG_Final_Fee , total
+   WRITE MSG_Final_Fee, total
 END
+```
 
-### Ejercicio 1.7. Clasificar números
+### 📝 Ejercicio 1.7 – Clasificar números
 
-Implementa el pseudocódigo de un programa que reciba números.
+**Objetivo:** Solicitar una cantidad determinada de números y clasificarlos según sean positivos, negativos o iguales a cero.
 
-1. Solicita al usuario la cantidad de números que quiere introducir. De esta manera, ya sabremos cuántas veces se ejecutará el bucle.
-2. Solicita al usuario que introduzca los números.
-3. Al finalizar el bucle, el programa debe informar de cuántos números introducidos son:
-   - Mayores que 0.
-   - Menores que 0.
-   - Iguales a 0.
+Al finalizar, se mostrará el número total de valores de cada categoría.
 
+```text
 ALGORITHM Numbers
 CONSTANTS:
-   MSG_Ask_Quantity <- “How many numbers do you want to enter: “
-   MSG_Enter_Number <- “Enter a number: “
-   MSG_Greather_Than0 <- "Numbers greater than 0: "
+   MSG_Ask_Quantity <- "How many numbers do you want to enter: "
+   MSG_Enter_Number <- "Enter a number: "
+   MSG_Greater_Than0 <- "Numbers greater than 0: "
    MSG_Less_Than0 <- "Numbers less than 0: "
    MSG_Equal_Than0 <- "Numbers equal to 0: "
 VARIABLES:
@@ -205,6 +219,7 @@ VARIABLES:
    positive: INTEGER
    negative: INTEGER
    zero: INTEGER
+   i: INTEGER
 BEGIN
    positive <- 0
    negative <- 0
@@ -223,16 +238,17 @@ BEGIN
          zero <- zero + 1
       ENDIF
    ENDFOR
-   WRITE MSG_Greather_Than0 , positive
-   WRITE MSG_Less_Than0 , negative
-   WRITE MSG_Equal_Than0 , zero
+   WRITE MSG_Greater_Than0, positive
+   WRITE MSG_Less_Than0, negative
+   WRITE MSG_Equal_Than0, zero
 END
+```
 
-### Ejercicio 1.8. Dibujar un triángulo rectángulo
+### 📝 Ejercicio 1.8 – Dibujar un triángulo rectángulo
 
-Implementa el pseudocódigo de un programa que solicite al usuario un número entero y muestre por pantalla un triángulo rectángulo cuya altura sea el número introducido.
+**Objetivo:** Crear un programa que solicite un número entero y dibuje un triángulo rectángulo de asteriscos cuya altura corresponda al número introducido.
 
-**Ejemplo de salida si el usuario introduce 5:**
+**Ejemplo de salida para una altura de 5:**
 
 ```text
 *
@@ -242,11 +258,10 @@ Implementa el pseudocódigo de un programa que solicite al usuario un número en
 *****
 ```
 
-**Pista:** Puedes utilizar un bucle `FOR` dentro de otro bucle `FOR`. El primer bucle determina la altura del triángulo (en el ejemplo, 5 niveles) y el segundo bucle dibuja los asteriscos de cada nivel.
-
+```text
 ALGORITHM DrawTriangle
 CONSTANTS:
-   MSG_Ask_Number <- “Enter a number: “
+   MSG_Ask_Number <- "Enter a number: "
 VARIABLES:
    userNumber: INTEGER
 BEGIN
@@ -254,29 +269,31 @@ BEGIN
    READ userNumber
    FOR i <- 1 TO userNumber DO
       FOR j <- 1 TO i DO
-         WRITE “*”
+         WRITE "*"
       ENDFOR
-      WRITE “ “
+      WRITE " "
    ENDFOR
 END
+```
 
 ---
 
-## Ampliación
+## 🚀 Ampliación
 
-### Ejercicio 8. Validación de fechas
+### 📝 Ejercicio 8 – Validación de fechas
 
-Implementa el pseudocódigo de un programa que reciba como parámetros tres números naturales correspondientes al día, el mes y el año de una fecha, y devuelva un mensaje que indique si se trata de valores válidos para una fecha.
+**Objetivo:** Implementar un algoritmo que compruebe si una fecha introducida mediante tres parámetros (día, mes y año) es válida.
 
-Si algún valor no es correcto, el programa debe informar de qué valor no se ha introducido correctamente.
+**Condiciones de validación:**
 
-En nuestro sistema consideraremos válidas las siguientes fechas:
+- Los años deben estar comprendidos entre 1600 y 2500.
+- Los meses 4, 6, 9 y 11 tienen 30 días.
+- Los meses 1, 3, 5, 7, 8, 10 y 12 tienen 31 días.
+- El mes 2 tiene un máximo de 29 días.
 
-- Los años deben estar comprendidos entre **1600 y 2500**.
-- Los meses con 30 días son los meses número **4, 6, 9 y 11**.
-- Los meses con 31 días son los meses número **1, 3, 5, 7, 8, 10 y 12**.
-- El mes número **2** tendrá un máximo de 29 días.
+El programa debe informar de cada valor incorrecto o confirmar que la fecha es válida.
 
+```text
 ALGORITHM ValidDate
 CONSTANTS:
    MSG_Enter_Day <- "Enter the day: "
@@ -327,3 +344,14 @@ BEGIN
       WRITE MSG_Valid_Date
    ENDIF
 END
+```
+
+---
+
+## 🛠️ Tecnologías y herramientas
+- Git y GitHub para el control de versiones.
+- Pseudocódigo para representar algoritmos.
+- Diagramas de flujo para visualizar la lógica de los programas.
+
+## 📌 Información
+Prácticas realizadas durante el ciclo formativo de **Desarrollo de Aplicaciones Multiplataforma (DAM)**.
